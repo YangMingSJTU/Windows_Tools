@@ -1,0 +1,27 @@
+{
+  "clash": {
+    "baseUrl": "http://127.0.0.1:7890",
+    "secret": "",
+    "timeout": 5000
+  },
+  "ui": {
+    "refreshInterval": 1000,
+    "position": {
+      "x": -1,
+      "y": -1,
+      "anchor": "bottom-right"
+    },
+    "size": {
+      "width": 250,
+      "height": 200
+    },
+    "alwaysOnTop": true,
+    "opacity": 90,
+    "theme": "dark"
+  },
+  "monitor": {
+    "autoStart": false,
+    "enableNotifications": false,
+    "trafficUnit": "auto"
+  }
+}

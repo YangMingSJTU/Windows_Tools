@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>terminal-beautify</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>terminal-beautify</h1>
+      <p>Design terminal style, preview instantly, then apply on this Windows device.</p>
+    </div>
+    <div class="actions">
+      <button id="btn-generate">Generate Script</button>
+      <button id="btn-apply">Apply Now</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <h2>Style</h2>
+      <label>
+        Preset
+        <select id="preset"></select>
+      </label>
+      <label>
+        Font
+        <select id="font-family"></select>
+      </label>
+      <label>
+        Font Size
+        <input id="font-size" type="range" min="8" max="28" step="1" />
+        <span id="font-size-value"></span>
+      </label>
+      <label>
+        Cursor Shape
+        <select id="cursor-shape"></select>
+      </label>
+      <label>
+        Background
+        <input id="color-background" type="color" />
+      </label>
+      <label>
+        Foreground
+        <input id="color-foreground" type="color" />
+      </label>
+      <label>
+        Cursor Color
+        <input id="color-cursor" type="color" />
+      </label>
+      <label>
+        Opacity
+        <input id="window-opacity" type="range" min="30" max="100" step="1" />
+        <span id="window-opacity-value"></span>
+      </label>
+      <fieldset>
+        <legend>Targets</legend>
+        <label><input type="checkbox" id="shell-cmd" checked /> cmd</label>
+        <label><input type="checkbox" id="shell-powershell" checked /> powershell</label>
+        <label><input type="checkbox" id="shell-pwsh" checked /> pwsh</label>
+      </fieldset>
+      <label class="inline">
+        <input id="dry-run" type="checkbox" />
+        Dry run only
+      </label>
+    </section>
+
+    <section class="panel preview">
+      <h2>Live Preview</h2>
+      <div class="terminal-grid">
+        <article class="terminal" id="preview-cmd">
+          <div class="terminal-title">Command Prompt</div>
+          <pre class="terminal-body"></pre>
+        </article>
+        <article class="terminal" id="preview-powershell">
+          <div class="terminal-title">PowerShell</div>
+          <pre class="terminal-body"></pre>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel result">
+      <h2>Apply / Rollback</h2>
+      <label>
+        Backup ID
+        <input id="backup-id" type="text" placeholder="Leave empty for latest backup" />
+      </label>
+      <button id="btn-rollback">Rollback</button>
+      <button id="btn-refresh-backups">Refresh Backups</button>
+      <ul id="backup-list"></ul>
+      <h3>Output</h3>
+      <pre id="output"></pre>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

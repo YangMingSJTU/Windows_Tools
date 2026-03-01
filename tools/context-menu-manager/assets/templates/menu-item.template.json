@@ -1,0 +1,7 @@
+{
+  "displayName": "Example Menu Item",
+  "command": "notepad.exe \"%1\"",
+  "icon": "C:\\Windows\\System32\\notepad.exe",
+  "position": 10,
+  "extended": false
+}

@@ -1,0 +1,46 @@
+{
+  "font": {
+    "family": "Cascadia Mono",
+    "size": 12
+  },
+  "colors": {
+    "background": "#0C0C0C",
+    "foreground": "#F2F2F2",
+    "ansi": [
+      "#0C0C0C",
+      "#C50F1F",
+      "#13A10E",
+      "#C19C00",
+      "#0037DA",
+      "#881798",
+      "#3A96DD",
+      "#CCCCCC",
+      "#767676",
+      "#E74856",
+      "#16C60C",
+      "#F9F1A5",
+      "#3B78FF",
+      "#B4009E",
+      "#61D6D6",
+      "#F2F2F2"
+    ]
+  },
+  "cursor": {
+    "shape": "bar",
+    "color": "#F2F2F2"
+  },
+  "window": {
+    "opacity": 90,
+    "padding": "8,8,8,8"
+  },
+  "target": {
+    "shells": [
+      "cmd",
+      "powershell",
+      "pwsh"
+    ]
+  },
+  "compat": {
+    "applyLegacyConsole": true
+  }
+}

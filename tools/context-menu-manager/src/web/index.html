@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Context Menu Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Windows Context Menu Manager</h1>
+            <div class="actions">
+                <button id="dryRunBtn" class="btn btn-secondary">Dry Run</button>
+                <button id="applyBtn" class="btn btn-primary">Apply Changes</button>
+                <button id="rollbackBtn" class="btn btn-warning">Rollback</button>
+            </div>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-context="AllFiles">All Files</button>
+            <button class="tab-btn" data-context="Folders">Folders</button>
+            <button class="tab-btn" data-context="FolderBackground">Folder Background</button>
+            <button class="tab-btn" data-context="Desktop">Desktop</button>
+        </div>
+
+        <div class="main-content">
+            <div class="left-panel">
+                <h2>Menu Items</h2>
+                <div id="menuItemsList" class="menu-items-list">
+                    <!-- Menu items will be populated here -->
+                </div>
+            </div>
+
+            <div class="right-panel">
+                <h2>Add New Item</h2>
+                <form id="addItemForm">
+                    <div class="form-group">
+                        <label for="displayName">Display Name *</label>
+                        <input type="text" id="displayName" required placeholder="e.g., Open with VSCode">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="command">Command *</label>
+                        <input type="text" id="command" required placeholder='e.g., code.exe "%1"'>
+                        <small>Use %1 for file path, %V for folder path</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="icon">Icon Path</label>
+                        <input type="text" id="icon" placeholder="e.g., C:\Program Files\VSCode\Code.exe">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="position">Position</label>
+                        <input type="number" id="position" placeholder="10" min="0" step="10">
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="extended">
+                            Show only when Shift is pressed
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Add Item</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="preview-panel" id="previewPanel" style="display: none;">
+            <h3>Change Preview</h3>
+            <pre id="previewContent"></pre>
+            <button id="closePreviewBtn" class="btn btn-secondary">Close</button>
+        </div>
+    </div>
+
+    <!-- Rollback Modal -->
+    <div id="rollbackModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Select Backup to Restore</h2>
+            <div id="backupsList"></div>
+            <div class="modal-actions">
+                <button id="cancelRollbackBtn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Confirm Delete</h2>
+            <p id="deleteMessage"></p>
+            <div class="modal-actions">
+                <button id="confirmDeleteBtn" class="btn btn-danger">Delete</button>
+                <button id="cancelDeleteBtn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
